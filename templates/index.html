@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Code Reviewer</title>
+</head>
+<body>
+
+<h1>AI Code Review Platform</h1>
+
+<textarea id="code" rows="10" cols="50" placeholder="Paste your Python code here..."></textarea>
+<br><br>
+
+<button onclick="analyzeCode()">Analyze</button>
+
+<h2>Results:</h2>
+<pre id="result"></pre>
+
+<script>
+async function analyzeCode() {
+    const code = document.getElementById("code").value;
+
+    const response = await fetch("/analyze", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ code })
+    });
+
+    const data = await response.json();
+
+    document.getElementById("result").innerText =
+        "Score: " + data.static_analysis.score + "/100\n" +
+        "Category: " + data.static_analysis.category + "\n\n" +
+        "Issues:\n" + data.static_analysis.issues.join("\n") +
+        "\n\nAI Suggestions:\n" + data.ai_suggestions;
+}
+</script>
+</body>
+</html>
